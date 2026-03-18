@@ -19,8 +19,8 @@ export interface AdminStats {
     total_testimonials: number;
     pending_testimonials: number;
   };
-  recent_messages: any[];
-  top_blog_posts: any[];
+  recent_messages: unknown[];
+  top_blog_posts: unknown[];
   monthly_messages: { month: string; count: number }[];
 }
 
@@ -75,7 +75,7 @@ export const adminApi = {
     });
     return res.json();
   },
-  createPost: async (data: any) => {
+  createPost: async (data: Record<string, unknown>) => {
     const res = await fetch(`${apiUrl}/api/blog/posts`, {
       method: "POST",
       headers: getAuthHeader(),
@@ -83,7 +83,7 @@ export const adminApi = {
     });
     return res.json();
   },
-  updatePost: async (slug: string, data: any) => {
+  updatePost: async (slug: string, data: Partial<Record<string, unknown>>) => {
     const res = await fetch(`${apiUrl}/api/blog/posts/${slug}`, {
       method: "PUT",
       headers: getAuthHeader(),
@@ -106,7 +106,7 @@ export const adminApi = {
     });
     return res.json();
   },
-  createProject: async (data: any) => {
+  createProject: async (data: Record<string, unknown>) => {
     const res = await fetch(`${apiUrl}/api/projects`, {
       method: "POST",
       headers: getAuthHeader(),
@@ -114,7 +114,7 @@ export const adminApi = {
     });
     return res.json();
   },
-  updateProject: async (id: number, data: any) => {
+  updateProject: async (id: number, data: Partial<Record<string, unknown>>) => {
     const res = await fetch(`${apiUrl}/api/projects/${id}`, {
       method: "PUT",
       headers: getAuthHeader(),

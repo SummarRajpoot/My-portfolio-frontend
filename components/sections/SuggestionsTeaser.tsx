@@ -103,7 +103,14 @@ export default function SuggestionsTeaser() {
   );
 }
 
-function FloatingIconCard({ icon: Icon, label, color, delay }: any) {
+interface FloatingIconCardProps {
+  icon: any;
+  label: string;
+  color: string;
+  delay: number;
+}
+
+function FloatingIconCard({ icon: Icon, label, color, delay }: FloatingIconCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}

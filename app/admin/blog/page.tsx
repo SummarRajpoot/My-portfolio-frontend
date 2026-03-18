@@ -56,7 +56,7 @@ export default function BlogAdminPage() {
     setLoading(true);
     try {
       const data = await adminApi.getAllPosts();
-      setPosts(data.items || []);
+      setPosts(data.posts || []);
     } catch (err) {
       console.error("Failed to fetch blog posts", err);
     } finally {

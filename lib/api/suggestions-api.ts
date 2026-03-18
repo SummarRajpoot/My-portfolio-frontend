@@ -115,7 +115,7 @@ export const suggestionsApi = {
     return res.json();
   },
 
-  update: async (id: number, data: any, token: string): Promise<SuggestionResponse> => {
+  update: async (id: number, data: Partial<SuggestionCreate>, token: string): Promise<SuggestionResponse> => {
     const res = await fetch(`${apiUrl}/api/suggestions/${id}`, {
       method: "PATCH",
       headers: {

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { Github, ExternalLink, Star, Users, Clock, Zap, Award } from "lucide-react";
+import { Github, ExternalLink, Star, Users, Clock, Award } from "lucide-react";
 
 import { siteConfig } from "@/lib/constants";
 import { projectsApi, type ProjectResponse } from "@/lib/api/projects-api";

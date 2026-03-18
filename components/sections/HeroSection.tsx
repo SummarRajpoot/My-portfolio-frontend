@@ -9,11 +9,9 @@ import {
   Github,
   Linkedin,
   Youtube,
-  Twitter,
   Mail,
   ChevronDown,
   Code2,
-  Cpu,
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -80,8 +78,6 @@ const TITLES = [
   "Tech Educator",
   "Open Source Contributor",
 ] as const;
-
-type Title = (typeof TITLES)[number];
 
 export default function HeroSection() {
   const [activeTitleIndex, setActiveTitleIndex] = React.useState(0);
@@ -377,23 +373,5 @@ function FloatingBadge({ children, position }: FloatingBadgeProps) {
   );
 }
 
-type SocialIconProps = {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-};
 
-function SocialIcon({ href, label, children }: SocialIconProps) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700/70 bg-slate-900/70 text-slate-300 transition-transform transition-colors hover:-translate-y-0.5 hover:border-sky-400 hover:bg-sky-500/10 hover:text-sky-300"
-    >
-      {children}
-    </a>
-  );
-}
 

@@ -352,6 +352,7 @@ export default function TestimonialsSection() {
         )}
 
         {/* ── Error State ── */}
+        {/* ── Error State ── */}
         {!loading && error && (
           <div className="flex flex-col items-center gap-3 py-10 text-center">
             <p className="text-sm text-red-400">{error}</p>
@@ -365,17 +366,28 @@ export default function TestimonialsSection() {
           </div>
         )}
 
-            <div className="text-center py-20">
-              <Star size={64} 
-                className="text-slate-600 mx-auto mb-4"/>
-              <h3 className="text-xl font-bold text-white mb-2">
-                Testimonials Coming Soon
-              </h3>
-              <p className="text-slate-400">
-                Currently collecting feedback from clients 
-                and students.
-              </p>
-            </div>
+        {/* ── Testimonials Display ── */}
+        {!loading && !error && filtered.length > 0 && (
+          <div className="space-y-4">
+            <MarqueeRow items={paddedRow1} direction="left" />
+            <MarqueeRow items={paddedRow2} direction="right" />
+          </div>
+        )}
+
+        {/* ── Empty state (Coming Soon) ── */}
+        {!loading && !error && filtered.length === 0 && (
+          <div className="text-center py-20">
+            <Star size={64} 
+              className="text-slate-600 mx-auto mb-4"/>
+            <h3 className="text-xl font-bold text-white mb-2">
+              Testimonials Coming Soon
+            </h3>
+            <p className="text-slate-400">
+              Currently collecting feedback from clients 
+              and students.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

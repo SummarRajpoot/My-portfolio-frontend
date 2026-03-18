@@ -497,16 +497,56 @@ function BlogSection() {
           </div>
         )}
 
-        <div className="text-center py-20">
-          <FileText size={64} 
-            className="text-slate-600 mx-auto mb-4"/>
-          <h3 className="text-xl font-bold text-white mb-2">
-            Blog Coming Soon
-          </h3>
-          <p className="text-slate-400">
-            I am working on my first articles. Stay tuned!
-          </p>
-        </div>
+        {/* ── Featured Posts ── */}
+        <AnimatePresence mode="wait">
+          {!loading && !error && featuredPosts.length > 0 && (
+            <motion.div
+              key={`featured-${activeFilter}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="mb-12 space-y-6"
+            >
+              {featuredPosts.map((post, index) => (
+                <FeaturedPostCard key={post.id} post={post} index={index} />
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* ── Regular Posts Grid ── */}
+        <AnimatePresence mode="wait">
+          {!loading && !error && regularPosts.length > 0 && (
+            <motion.div
+              key={`grid-${activeFilter}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {regularPosts.map((post, index) => (
+                  <RegularPostCard key={post.id} post={post} index={index} />
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* ── Empty/Pending state ── */}
+        {!loading && !error && filtered.length === 0 && (
+          <div className="text-center py-20">
+            <FileText size={64} 
+              className="text-slate-600 mx-auto mb-4"/>
+            <h3 className="text-xl font-bold text-white mb-2">
+              No Articles Found
+            </h3>
+            <p className="text-slate-400">
+              Check back soon for new insights and updates.
+            </p>
+          </div>
+        )}
 
         {/* ── Empty state ── */}
         {!loading && !error && filtered.length === 0 && (
