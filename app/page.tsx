@@ -6,7 +6,7 @@ import CertificatesSection from "@/components/sections/CertificatesSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import CoursesSection from "@/components/sections/CoursesSection";
 import { BlogSection } from "@/components/sections/BlogSection";
-import SuggestionsTeaser from "@/components/sections/SuggestionsTeaser";
+import SuggestionsSection from "@/components/sections/SuggestionsSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import HireMeSection from "@/components/sections/HireMeSection";
 import ContactSection from "@/components/sections/ContactSection";
@@ -22,7 +22,7 @@ export default function Home() {
       <ProjectsSection />
       <CoursesSection />
       <BlogSection />
-      <SuggestionsTeaser />
+      <SuggestionsSection />
       <TestimonialsSection />
       <HireMeSection />
       <ContactSection />

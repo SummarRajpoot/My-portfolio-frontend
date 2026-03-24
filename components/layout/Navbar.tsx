@@ -30,7 +30,7 @@ const navItems: NavItem[] = [
   { label: "Projects", href: "/#projects", sectionId: "projects" },
   { label: "Courses", href: "/#courses", sectionId: "courses" },
   { label: "Blog", href: "/#blog", sectionId: "blog" },
-  { label: "Suggestions", href: "/suggestions" },
+  { label: "Suggestions", href: "/#suggestions", sectionId: "suggestions" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },
   { label: "Hire Me", href: "/#contact", sectionId: "contact" },
 ];
@@ -168,18 +168,6 @@ export function Navbar() {
             {navItems.map((item) => {
               if (item.label === "Hire Me") return null;
 
-              if (item.label === "Suggestions") {
-                return (
-                  <Link
-                    key={item.label}
-                    href="/suggestions"
-                    className="text-sm font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
-                  >
-                    Suggestions
-                  </Link>
-                );
-              }
-
               const isActiveByPath =
                 item.label === "Home"
                   ? isOnHome
@@ -275,18 +263,6 @@ export function Navbar() {
                   {navItems.map((item) => {
                     if (item.label === "Hire Me") return null;
 
-                    if (item.label === "Suggestions") {
-                      return (
-                        <Link
-                          key={item.label}
-                          href="/suggestions"
-                          onClick={() => setOpen(false)}
-                          className="flex items-center gap-3 text-slate-300 hover:text-white transition-colors py-2"
-                        >
-                          Suggestions
-                        </Link>
-                      );
-                    }
                     const isActive = currentSection === item.sectionId;
 
                     if (isOnHome && item.sectionId) {

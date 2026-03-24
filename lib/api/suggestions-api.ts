@@ -26,6 +26,7 @@ export interface SuggestionResponse extends SuggestionCreate {
 export interface SuggestionPublicResponse {
   id: number;
   name: string;
+  email: string;
   type: SuggestionType;
   title: string;
   description: string;
@@ -57,6 +58,7 @@ export const suggestionsApi = {
   getPublic: async (params?: {
     type?: string;
     status?: string;
+    sort?: string;
     skip?: number;
     limit?: number;
   }): Promise<SuggestionPublicResponse[]> => {
@@ -73,12 +75,12 @@ export const suggestionsApi = {
     return res.json() as Promise<SuggestionPublicResponse[]>;
   },
 
-  upvote: async (id: number): Promise<{ id: number; upvotes: number }> => {
-    const res = await fetch(`${apiUrl}/api/suggestions/${id}/upvote`, {
+  toggleUpvote: async (id: number, action: "like" | "unlike" = "like"): Promise<{ id: number; upvotes: number }> => {
+    const res = await fetch(`${apiUrl}/api/suggestions/${id}/toggle-upvote?action=${action}`, {
       method: "POST",
     });
     if (!res.ok) {
-      throw new Error("Failed to upvote suggestion");
+      throw new Error(`Failed to ${action} suggestion`);
     }
     return res.json() as Promise<{ id: number; upvotes: number }>;
   },
